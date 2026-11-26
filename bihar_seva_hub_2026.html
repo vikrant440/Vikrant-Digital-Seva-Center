@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Bihar Seva Hub 2026</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--bg:#f3f7fb;--ink:#182b3a;--muted:#617487;--line:#dce6ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:28px 18px 24px}
+.wrap{max-width:1050px;margin:auto}h1{margin:0 0 6px;font-size:clamp(25px,5vw,38px)}header p{margin:0;color:#e2effa}
+main{padding:20px 16px 42px}.notice{background:#fff8e7;border:1px solid #f0d99a;color:#664b10;border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools input{flex:1;min-width:220px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filters button{border:1px solid var(--line);background:white;border-radius:20px;padding:8px 13px;font:inherit;cursor:pointer;color:var(--ink)}.filters button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 3px 12px #18334b0b;display:flex;flex-direction:column;min-height:150px}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);font-weight:750}.card h2{font-size:18px;margin:8px 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 15px;line-height:1.45;flex:1}
+.card a{display:inline-block;text-decoration:none;background:var(--blue);color:white;padding:10px 12px;border-radius:9px;font-weight:650;text-align:center}.card a:hover{background:var(--navy)}
+footer{max-width:1050px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px}
+.empty{display:none;padding:25px;text-align:center;color:var(--muted);background:white;border-radius:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>🇮🇳 Bihar Seva Hub</h1>
+<p>बिहार और केंद्र सरकार की जरूरी ऑनलाइन सेवाएँ — एक ही जगह</p>
+</div></header>
+<main class="wrap">
+<div class="notice"><b>जरूरी सुरक्षा:</b> यह केवल लिंक डायरेक्टरी है, सरकारी वेबसाइट नहीं। किसी को भी अपना OTP, पासवर्ड या पूरा Aadhaar/PAN नंबर न बताएं। आवेदन की अंतिम जानकारी संबंधित सरकारी पोर्टल पर ही जाँचें।</div>
+<div class="tools"><input id="search" type="search" placeholder="सेवा खोजें… जैसे जाति प्रमाणपत्र, राशन, छात्रवृत्ति"></div>
+<div class="filters" id="filters">
+<button class="active" data-cat="all">सभी</button><button data-cat="bihar">बिहार सेवाएँ</button><button data-cat="identity">पहचान / दस्तावेज़</button><button data-cat="education">छात्रवृत्ति / शिक्षा</button><button data-cat="jobs">नौकरी / रिजल्ट</button>
+</div>
+<div class="grid" id="grid">
+<article class="card" data-cat="bihar" data-search="rtps caste income residence certificate serviceplus आवेदन स्थिति"><span class="tag">बिहार सेवाएँ</span><h2>RTPS Bihar</h2><p>जाति, आय, निवास प्रमाणपत्र और आवेदन की स्थिति।</p><a href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
+<article class="card" data-cat="bihar" data-search="biharone बिहार वन सरकारी सेवाएं"><span class="tag">बिहार सेवाएँ</span><h2>BiharOne</h2><p>बिहार सरकार का एकीकृत नागरिक सेवा पोर्टल।</p><a href="https://biharone.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
+<article class="card" data-cat="bihar" data-search="epds ration card राशन कार्ड बिहार"><span class="tag">बिहार सेवाएँ</span><h2>ePDS Bihar</h2><p>राशन कार्ड और जन वितरण प्रणाली से जुड़ी सेवाएँ।</p><a href="https://epds.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
+<article class="card" data-cat="bihar" data-search="bihar bhumi jamabandi mutation dakhil kharij land"><span class="tag">बिहार सेवाएँ</span><h2>Bihar Bhumi</h2><p>जमाबंदी, दाखिल-खारिज, भू-लगान और भूमि रिकॉर्ड।</p><a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
+<article class="card" data-cat="bihar" data-search="online mutation status land"><span class="tag">बिहार सेवाएँ</span><h2>Online Mutation / Status</h2><p>भूमि दाखिल-खारिज और आवेदन स्थिति के लिए बिहारभूमि पोर्टल।</p><a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">स्थिति देखें ↗</a></article>
+<article class="card" data-cat="education" data-search="pms post matric scholarship बिहार छात्रवृत्ति"><span class="tag">छात्रवृत्ति / शिक्षा</span><h2>PMS Bihar Scholarship</h2><p>बिहार पोस्ट-मैट्रिक छात्रवृत्ति की जानकारी और आवेदन।</p><a href="https://pmsonline.bih.nic.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
+<article class="card" data-cat="education" data-search="nsp national scholarship portal छात्रवृत्ति"><span class="tag">छात्रवृत्ति / शिक्षा</span><h2>NSP Scholarship</h2><p>राष्ट्रीय छात्रवृत्ति पोर्टल और आवेदन की जानकारी।</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
+<article class="card" data-cat="identity" data-search="aadhaar uidai update status"><span class="tag">पहचान / दस्तावेज़</span><h2>Aadhaar (UIDAI)</h2><p>आधार सेवाएँ, अपडेट की जानकारी और आधिकारिक सहायता।</p><a href="https://uidai.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
+<article class="card" data-cat="identity" data-search="pan card income tax e filing"><span class="tag">पहचान / दस्तावेज़</span><h2>PAN Card</h2><p>आयकर विभाग का e-Filing पोर्टल और Instant e-PAN जानकारी।</p><a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
+<article class="card" data-cat="jobs" data-search="sarkari result government jobs exam results"><span class="tag">नौकरी / रिजल्ट</span><h2>SarkariResult</h2><p>नौकरी और परीक्षा अपडेट के लिए निजी सूचना वेबसाइट; आधिकारिक नोटिस जरूर जाँचें।</p><a href="https://www.sarkariresult.com/" target="_blank" rel="noopener">वेबसाइट खोलें ↗</a></article>
+<article class="card" data-cat="jobs" data-search="bihar board result bseb official result"><span class="tag">नौकरी / रिजल्ट</span><h2>Bihar Board (BSEB)</h2><p>बिहार विद्यालय परीक्षा समिति की आधिकारिक वेबसाइट।</p><a href="https://biharboardonline.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
+</div>
+<div class="empty" id="empty">कोई सेवा नहीं मिली। दूसरा शब्द खोजें।</div>
+</main>
+<footer>
+<p><b>अपडेट:</b> लिंक सूची 27 नवम्बर 2026 को तैयार की गई। इस पेज पर सरकारी वेबसाइटों की लाइव खबरें अपने-आप अपडेट नहीं होतीं; नई सेवाएँ जोड़ने या लिंक बदलने के लिए इस HTML फाइल को संपादित करना होगा।</p>
+<p>सावधानी: SarkariResult एक निजी सूचना वेबसाइट है, सरकारी पोर्टल नहीं। PAN/Aadhaar जैसे कामों में केवल आधिकारिक पोर्टल का उपयोग करें।</p>
+</footer>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], buttons=[...document.querySelectorAll('.filters button')], empty=document.getElementById('empty');let category='all';
+function update(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const ok=(category==='all'||c.dataset.cat===category)&&(!q||(c.innerText+' '+c.dataset.search).toLowerCase().includes(q));c.style.display=ok?'flex':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
+search.addEventListener('input',update);buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;buttons.forEach(x=>x.classList.toggle('active',x===b));update()}));
+</script>
+</body>
+</html>
