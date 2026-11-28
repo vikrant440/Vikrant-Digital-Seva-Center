@@ -322,13 +322,76 @@ object-fit:contain;border-radius:50%;">
 
   <div class="filters">
     <button class="filter-btn active" onclick="setCategory('all', this)">सभी सेवाएं</button>
+    <button class="filter-btn" onclick="setCategory('student', this)">स्टूडेंट सेवा</button>
     <button class="filter-btn" onclick="setCategory('bihar', this)">बिहार सरकारी</button>
+    <button class="filter-btn" onclick="setCategory('scheme', this)">सरकारी योजना</button>
     <button class="filter-btn" onclick="setCategory('bank', this)">बैंकिंग</button>
     <button class="filter-btn" onclick="setCategory('rail', this)">रेलवे</button>
     <button class="filter-btn" onclick="setCategory('online', this)">ऑनलाइन टूल्स</button>
   </div>
 
   <main class="section">
+
+    <h2>🎓 स्टूडेंट सेवा</h2>
+    <div class="service-grid">
+
+      <div class="service-card" data-category="student">
+        <div class="service-icon">📢</div>
+        <h3>Online Update STM</h3>
+        <p>ताज़ा भर्ती, एडमिट कार्ड, रिजल्ट और छात्र अपडेट</p>
+        <a href="https://onlineupdatestm.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="student">
+        <div class="service-icon">📋</div>
+        <h3>Sarkari Result</h3>
+        <p>सरकारी नौकरी, परीक्षा परिणाम, एडमिट कार्ड और फॉर्म</p>
+        <a href="https://www.sarkariresult.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="student">
+        <div class="service-icon">📰</div>
+        <h3>FreeJobAlert</h3>
+        <p>ऑल इंडिया सरकारी नौकरी और भर्ती नोटिफिकेशन</p>
+        <a href="https://www.freejobalert.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="student">
+        <div class="service-icon">🏛️</div>
+        <h3>BPSC बिहार</h3>
+        <p>बिहार लोक सेवा आयोग भर्ती और परीक्षा पोर्टल</p>
+        <a href="https://www.bpsc.bih.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="student">
+        <div class="service-icon">📝</div>
+        <h3>SSC पोर्टल</h3>
+        <p>कर्मचारी चयन आयोग आवेदन और एडमिट कार्ड</p>
+        <a href="https://ssc.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="student">
+        <div class="service-icon">📚</div>
+        <h3>बिहार बोर्ड (BSEB)</h3>
+        <p>मैट्रिक और इंटर एडमिट कार्ड, रिजल्ट और रजिस्ट्रेशन</p>
+        <a href="http://secondary.biharboardonline.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="student">
+        <div class="service-icon">🎓</div>
+        <h3>राष्ट्रीय स्कॉलरशिप</h3>
+        <p>NSP छात्रवृत्ति पोर्टल और OTR रजिस्ट्रेशन</p>
+        <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="student">
+        <div class="service-icon">🎓</div>
+        <h3>पोस्ट मैट्रिक स्कॉलरशिप</h3>
+        <p>बिहार छात्रवृत्ति आवेदन और स्टेटस चेक</p>
+        <a href="https://pmsonline.bih.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+    </div>
 
     <h2>🏛️ बिहार सरकारी सेवाएं</h2>
     <div class="service-grid">
@@ -350,36 +413,83 @@ object-fit:contain;border-radius:50%;">
       <div class="service-card" data-category="bihar">
         <div class="service-icon">🏢</div>
         <h3>बिहार भूमि</h3>
-        <p>जमीन की जानकारी और रिकॉर्ड</p>
+        <p>जमीन की जानकारी, जमाबंदी और रसीद</p>
         <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
       <div class="service-card" data-category="bihar">
         <div class="service-icon">📝</div>
         <h3>दाखिल खारिज</h3>
-        <p>जमीन म्यूटेशन आवेदन</p>
+        <p>जमीन म्यूटेशन आवेदन और स्थिति</p>
         <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
       <div class="service-card" data-category="bihar">
         <div class="service-icon">🍚</div>
         <h3>राशन कार्ड</h3>
-        <p>राशन कार्ड से जुड़ी सेवाएं</p>
+        <p>राशन कार्ड आवेदन, सुधार और स्टेटस</p>
         <a href="https://epds.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
       <div class="service-card" data-category="bihar">
-        <div class="service-icon">🎓</div>
-        <h3>पोस्ट मैट्रिक स्कॉलरशिप</h3>
-        <p>छात्रवृत्ति आवेदन और जानकारी</p>
-        <a href="https://pmsonline.bih.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+        <div class="service-icon">⚡</div>
+        <h3>बिजली बिल (NBPDCL/SBPDCL)</h3>
+        <p>बिहार बिजली बिल चेक और ऑनलाइन भुगतान</p>
+        <a href="https://hargharbijli.bsphcl.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
       <div class="service-card" data-category="bihar">
         <div class="service-icon">🗳️</div>
         <h3>वोटर आईडी</h3>
-        <p>वोटर कार्ड आवेदन और सुधार</p>
+        <p>वोटर कार्ड आवेदन, डाउनलोड और सुधार</p>
         <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+    </div>
+
+    <h2>🇮🇳 प्रमुख सरकारी योजनाएं</h2>
+    <div class="service-grid">
+
+      <div class="service-card" data-category="scheme">
+        <div class="service-icon">🌾</div>
+        <h3>PM किसान सम्मान निधि</h3>
+        <p>नया पंजीकरण, e-KYC और किस्त का स्टेटस</p>
+        <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="scheme">
+        <div class="service-icon">🏥</div>
+        <h3>आयुष्मान भारत कार्ड</h3>
+        <p>5 लाख मुफ्त इलाज कार्ड बनवाएं और डाउनलोड करें</p>
+        <a href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="scheme">
+        <div class="service-icon">👷</div>
+        <h3>e-Shram कार्ड</h3>
+        <p>असंगठित कामगार पंजीकरण और कार्ड डाउनलोड</p>
+        <a href="https://eshram.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="scheme">
+        <div class="service-icon">💼</div>
+        <h3>EPFO (PF सेवा)</h3>
+        <p>UAN एक्टिवेशन, पासबुक और PF क्लेम</p>
+        <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="scheme">
+        <div class="service-icon">🏭</div>
+        <h3>उद्यम रजिस्ट्रेशन (MSME)</h3>
+        <p>छोटे व्यापार के लिए मुफ्त सरकारी प्रमाण पत्र</p>
+        <a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="scheme">
+        <div class="service-icon">🛂</div>
+        <h3>पासपोर्ट सेवा</h3>
+        <p>नया पासपोर्ट आवेदन और अपॉइंटमेंट</p>
+        <a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
     </div>
@@ -388,9 +498,16 @@ object-fit:contain;border-radius:50%;">
     <div class="service-grid">
 
       <div class="service-card" data-category="bank">
+        <div class="service-icon">🪪</div>
+        <h3>UIDAI आधार</h3>
+        <p>आधार डाउनलोड, PVC कार्ड और अपडेट स्टेटस</p>
+        <a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bank">
         <div class="service-icon">🏦</div>
         <h3>NPCI</h3>
-        <p>आधार बैंक लिंकिंग की जानकारी</p>
+        <p>आधार बैंक लिंकिंग (DBT) की जानकारी</p>
         <a href="https://www.npci.org.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
@@ -417,16 +534,9 @@ object-fit:contain;border-radius:50%;">
 
       <div class="service-card" data-category="bank">
         <div class="service-icon">📮</div>
-        <h3>इंडिया पोस्ट</h3>
-        <p>डाकघर और पोस्टल सेवाएं</p>
+        <h3>इंडिया पोस्ट (IPPB)</h3>
+        <p>डाकघर, स्पीड पोस्ट ट्रैकिंग और पोस्टल सेवाएं</p>
         <a href="https://www.indiapost.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bank">
-        <div class="service-icon">🪪</div>
-        <h3>UIDAI आधार</h3>
-        <p>आधार डाउनलोड और अपडेट जानकारी</p>
-        <a href="https://uidai.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
     </div>
@@ -437,14 +547,14 @@ object-fit:contain;border-radius:50%;">
       <div class="service-card" data-category="rail">
         <div class="service-icon">🚄</div>
         <h3>IRCTC</h3>
-        <p>ट्रेन टिकट बुकिंग</p>
+        <p>ट्रेन टिकट बुकिंग और कैंसिलेशन</p>
         <a href="https://www.irctc.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
       <div class="service-card" data-category="rail">
         <div class="service-icon">🚉</div>
         <h3>NTES ट्रेन जानकारी</h3>
-        <p>ट्रेन की स्थिति और समय</p>
+        <p>लाइव ट्रेन की स्थिति और समय</p>
         <a href="https://enquiry.indianrail.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
@@ -461,73 +571,87 @@ object-fit:contain;border-radius:50%;">
     <div class="service-grid">
 
       <div class="service-card" data-category="online">
-        <div class="service-icon">📑</div>
-        <h3>PDF टूल्स</h3>
-        <p>PDF एडिट, मर्ज और कन्वर्ट</p>
-        <a href="https://www.sejda.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🧰</div>
-        <h3>Pi7 Online Tools</h3>
-        <p>फोटो, PDF और अन्य फाइलों के लिए ऑनलाइन टूल्स</p>
-        <a href="https://pi7.org/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">📄</div>
-        <h3>PDF कन्वर्टर</h3>
-        <p>PDF से जुड़ी ऑनलाइन सुविधाएं</p>
-        <a href="https://www.ilovepdf.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🖼️</div>
-        <h3>फोटो बैकग्राउंड हटाएं</h3>
-        <p>फोटो का बैकग्राउंड हटाएं</p>
-        <a href="https://www.remove.bg/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🎨</div>
-        <h3>Canva डिजाइन</h3>
-        <p>पोस्टर और रिज्यूमे बनाएं</p>
-        <a href="https://www.canva.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">📱</div>
-        <h3>DigiLocker</h3>
-        <p>डिजिटल दस्तावेज सेवाएं</p>
-        <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="online">
-        <div class="service-icon">🇮🇳</div>
-        <h3>UMANG</h3>
-        <p>कई सरकारी सेवाएं एक जगह</p>
-        <a href="https://web.umang.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+        <div class="service-icon">🪪</div>
+        <h3>PAN कार्ड (NSDL)</h3>
+        <p>नया PAN कार्ड और सुधार (NSDL पोर्टल)</p>
+        <a href="https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
       <div class="service-card" data-category="online">
         <div class="service-icon">🪪</div>
-        <h3>PAN कार्ड</h3>
-        <p>PAN आवेदन और संबंधित सेवाएं</p>
+        <h3>PAN कार्ड (UTIITSL)</h3>
+        <p>PAN आवेदन और डाउनलोड सेवाएं</p>
         <a href="https://www.pan.utiitsl.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
       <div class="service-card" data-category="online">
         <div class="service-icon">🚗</div>
         <h3>परिवहन सेवा</h3>
-        <p>ड्राइविंग लाइसेंस और वाहन सेवाएं</p>
+        <p>ड्राइविंग लाइसेंस, चालान और वाहन सेवाएं</p>
         <a href="https://parivahan.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
       <div class="service-card" data-category="online">
-        <div class="service-icon">🎓</div>
-        <h3>राष्ट्रीय स्कॉलरशिप</h3>
-        <p>NSP छात्रवृत्ति पोर्टल</p>
-        <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+        <div class="service-icon">📱</div>
+        <h3>DigiLocker</h3>
+        <p>मार्कशीट, DL और डिजिटल दस्तावेज डाउनलोड</p>
+        <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🇮🇳</div>
+        <h3>UMANG</h3>
+        <p>कई सरकारी सेवाएं एक ही पोर्टल पर</p>
+        <a href="https://web.umang.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">📐</div>
+        <h3>फोटो व सिग्नेचर रिसाइजर</h3>
+        <p>फॉर्म के लिए फोटो और साइन का साइज कम करें</p>
+        <a href="https://imresizer.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">📄</div>
+        <h3>iLovePDF कन्वर्टर</h3>
+        <p>PDF कंप्रेस, मर्ज, स्प्लिट और JPG से PDF</p>
+        <a href="https://www.ilovepdf.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">📑</div>
+        <h3>Sejda PDF टूल्स</h3>
+        <p>ऑनलाइन PDF एडिट और फॉर्म भरें</p>
+        <a href="https://www.sejda.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🧰</div>
+        <h3>Pi7 Online Tools</h3>
+        <p>फोटो, PDF और दस्तावेज़ एडिटिंग टूल्स</p>
+        <a href="https://pi7.org/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🖼️</div>
+        <h3>फोटो बैकग्राउंड हटाएं</h3>
+        <p>पासपोर्ट फोटो का बैकग्राउंड एक क्लिक में बदलें</p>
+        <a href="https://www.remove.bg/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🎨</div>
+        <h3>Canva डिजाइन</h3>
+        <p>रिज्यूमे (Resume), बायोडाटा और पोस्टर बनाएं</p>
+        <a href="https://www.canva.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🌐</div>
+        <h3>Google अनुवाद (Translate)</h3>
+        <p>हिंदी से अंग्रेजी और अंग्रेजी से हिंदी अनुवाद</p>
+        <a href="https://translate.google.co.in/" target="_blank" rel="noopener">टूल खोलें ↗</a>
       </div>
 
     </div>
@@ -541,9 +665,9 @@ object-fit:contain;border-radius:50%;">
   <section class="contact">
     <h2>📞 VIKRANT Digital Seva Centre</h2>
     <p>किसी भी ऑनलाइन सेवा के लिए संपर्क करें।</p>
-    <p><strong>WhatsApp: na </strong></p>
+    <p><strong>WhatsApp: Na </strong></p>
     <a
-      href="https://wa.me/ na ?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
+      href="https://wa.me/ Na ?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
       target="_blank"
       rel="noopener"
     >💬 WhatsApp पर संपर्क करें</a>
@@ -557,7 +681,7 @@ object-fit:contain;border-radius:50%;">
 
   <a
     class="whatsapp-btn"
-    href="https://wa.me/no ?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
+    href="https://wa.me/ Na ?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
     target="_blank"
     rel="noopener"
   >💬 WhatsApp</a>
