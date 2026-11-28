@@ -1,59 +1,603 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102a43">
-<title>Bihar Seva Hub 2026</title>
-<style>
-:root{--navy:#102a43;--blue:#1769aa;--bg:#f3f7fb;--ink:#182b3a;--muted:#617487;--line:#dce6ef}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:28px 18px 24px}
-.wrap{max-width:1050px;margin:auto}h1{margin:0 0 6px;font-size:clamp(25px,5vw,38px)}header p{margin:0;color:#e2effa}
-main{padding:20px 16px 42px}.notice{background:#fff8e7;border:1px solid #f0d99a;color:#664b10;border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:14px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools input{flex:1;min-width:220px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filters button{border:1px solid var(--line);background:white;border-radius:20px;padding:8px 13px;font:inherit;cursor:pointer;color:var(--ink)}.filters button.active{background:var(--navy);color:white;border-color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 3px 12px #18334b0b;display:flex;flex-direction:column;min-height:150px}
-.tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);font-weight:750}.card h2{font-size:18px;margin:8px 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 15px;line-height:1.45;flex:1}
-.card a{display:inline-block;text-decoration:none;background:var(--blue);color:white;padding:10px 12px;border-radius:9px;font-weight:650;text-align:center}.card a:hover{background:var(--navy)}
-footer{max-width:1050px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px}
-.empty{display:none;padding:25px;text-align:center;color:var(--muted);background:white;border-radius:12px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIKRANT Digital Seva Centre</title>
+  <meta name="description" content="VIKRANT Digital Seva Centre - सरकारी सेवाएं, बैंकिंग, रेलवे और ऑनलाइन सुविधाएं एक ही जगह।">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, "Noto Sans Devanagari", sans-serif;
+      background: #080d18;
+      color: #f1f5f9;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #111c35, #172554);
+      padding: 28px 15px;
+      text-align: center;
+      border-bottom: 1px solid #263858;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 900;
+      color: #38bdf8;
+      letter-spacing: 1px;
+    }
+
+    header h1 {
+      font-size: 23px;
+      color: white;
+      margin-top: 5px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 28px 15px 20px;
+    }
+
+    .hero h2 {
+      color: #facc15;
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .search-box {
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      outline: none;
+      background: #111827;
+      color: white;
+      font-size: 16px;
+    }
+
+    .search-box input:focus {
+      border-color: #38bdf8;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding: 0 12px 20px;
+    }
+
+    .filter-btn {
+      background: #172554;
+      border: 1px solid #334155;
+      color: white;
+      padding: 9px 15px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #0284c7;
+      border-color: #38bdf8;
+    }
+
+    .section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 15px;
+    }
+
+    .section h2 {
+      color: #38bdf8;
+      font-size: 21px;
+      margin: 18px 0;
+      border-left: 4px solid #facc15;
+      padding-left: 12px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+    }
+
+    .service-card {
+      background: linear-gradient(145deg, #151f33, #101827);
+      border: 1px solid #26364f;
+      border-radius: 15px;
+      padding: 18px;
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      min-height: 155px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+      box-shadow: 0 8px 25px #0006;
+    }
+
+    .service-icon {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .service-card h3 {
+      color: #f8fafc;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .service-card p {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .service-card a {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: white;
+      background: #0369a1;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .service-card a:hover {
+      background: #0284c7;
+    }
+
+    .no-result {
+      display: none;
+      text-align: center;
+      color: #fca5a5;
+      padding: 30px 10px;
+    }
+
+    .contact {
+      margin: 30px 15px;
+      padding: 25px 15px;
+      text-align: center;
+      background: linear-gradient(135deg, #172554, #0f3b50);
+      border: 1px solid #334155;
+      border-radius: 16px;
+    }
+
+    .contact h2 {
+      color: #facc15;
+      margin-bottom: 8px;
+    }
+
+    .contact p {
+      color: #e2e8f0;
+      margin: 5px 0;
+    }
+
+    .contact a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 22px;
+      background: #16a34a;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      background: #050914;
+      border-top: 1px solid #26364f;
+      padding: 22px 12px 75px;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #38bdf8;
+      font-size: 16px;
+    }
+
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 15px;
+      z-index: 999;
+      background: #25D366;
+      color: white;
+      padding: 13px 18px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 15px #0009;
+    }
+
+    .whatsapp-btn:hover {
+      background: #16a34a;
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 25px;
+      }
+
+      header h1 {
+        font-size: 20px;
+      }
+
+      .hero h2 {
+        font-size: 20px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .service-card {
+        padding: 13px;
+      }
+
+      .service-card h3 {
+        font-size: 14px;
+      }
+
+      .service-card p {
+        font-size: 12px;
+      }
+
+      .service-card a {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header><div class="wrap">
-<h1>🇮🇳 Bihar Seva Hub</h1>
-<p>बिहार और केंद्र सरकार की जरूरी ऑनलाइन सेवाएँ — एक ही जगह</p>
-</div></header>
-<main class="wrap">
-<div class="notice"><b>जरूरी सुरक्षा:</b> यह केवल लिंक डायरेक्टरी है, सरकारी वेबसाइट नहीं। किसी को भी अपना OTP, पासवर्ड या पूरा Aadhaar/PAN नंबर न बताएं। आवेदन की अंतिम जानकारी संबंधित सरकारी पोर्टल पर ही जाँचें।</div>
-<div class="tools"><input id="search" type="search" placeholder="सेवा खोजें… जैसे जाति प्रमाणपत्र, राशन, छात्रवृत्ति"></div>
-<div class="filters" id="filters">
-<button class="active" data-cat="all">सभी</button><button data-cat="bihar">बिहार सेवाएँ</button><button data-cat="identity">पहचान / दस्तावेज़</button><button data-cat="education">छात्रवृत्ति / शिक्षा</button><button data-cat="jobs">नौकरी / रिजल्ट</button>
-</div>
-<div class="grid" id="grid">
-<article class="card" data-cat="bihar" data-search="rtps caste income residence certificate serviceplus आवेदन स्थिति"><span class="tag">बिहार सेवाएँ</span><h2>RTPS Bihar</h2><p>जाति, आय, निवास प्रमाणपत्र और आवेदन की स्थिति।</p><a href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
-<article class="card" data-cat="bihar" data-search="biharone बिहार वन सरकारी सेवाएं"><span class="tag">बिहार सेवाएँ</span><h2>BiharOne</h2><p>बिहार सरकार का एकीकृत नागरिक सेवा पोर्टल।</p><a href="https://biharone.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
-<article class="card" data-cat="bihar" data-search="epds ration card राशन कार्ड बिहार"><span class="tag">बिहार सेवाएँ</span><h2>ePDS Bihar</h2><p>राशन कार्ड और जन वितरण प्रणाली से जुड़ी सेवाएँ।</p><a href="https://epds.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
-<article class="card" data-cat="bihar" data-search="bihar bhumi jamabandi mutation dakhil kharij land"><span class="tag">बिहार सेवाएँ</span><h2>Bihar Bhumi</h2><p>जमाबंदी, दाखिल-खारिज, भू-लगान और भूमि रिकॉर्ड।</p><a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
-<article class="card" data-cat="bihar" data-search="online mutation status land"><span class="tag">बिहार सेवाएँ</span><h2>Online Mutation / Status</h2><p>भूमि दाखिल-खारिज और आवेदन स्थिति के लिए बिहारभूमि पोर्टल।</p><a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">स्थिति देखें ↗</a></article>
-<article class="card" data-cat="education" data-search="pms post matric scholarship बिहार छात्रवृत्ति"><span class="tag">छात्रवृत्ति / शिक्षा</span><h2>PMS Bihar Scholarship</h2><p>बिहार पोस्ट-मैट्रिक छात्रवृत्ति की जानकारी और आवेदन।</p><a href="https://pmsonline.bih.nic.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
-<article class="card" data-cat="education" data-search="nsp national scholarship portal छात्रवृत्ति"><span class="tag">छात्रवृत्ति / शिक्षा</span><h2>NSP Scholarship</h2><p>राष्ट्रीय छात्रवृत्ति पोर्टल और आवेदन की जानकारी।</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
-<article class="card" data-cat="identity" data-search="aadhaar uidai update status"><span class="tag">पहचान / दस्तावेज़</span><h2>Aadhaar (UIDAI)</h2><p>आधार सेवाएँ, अपडेट की जानकारी और आधिकारिक सहायता।</p><a href="https://uidai.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
-<article class="card" data-cat="identity" data-search="pan card income tax e filing"><span class="tag">पहचान / दस्तावेज़</span><h2>PAN Card</h2><p>आयकर विभाग का e-Filing पोर्टल और Instant e-PAN जानकारी।</p><a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
-<article class="card" data-cat="jobs" data-search="sarkari result government jobs exam results"><span class="tag">नौकरी / रिजल्ट</span><h2>SarkariResult</h2><p>नौकरी और परीक्षा अपडेट के लिए निजी सूचना वेबसाइट; आधिकारिक नोटिस जरूर जाँचें।</p><a href="https://www.sarkariresult.com/" target="_blank" rel="noopener">वेबसाइट खोलें ↗</a></article>
-<article class="card" data-cat="jobs" data-search="bihar board result bseb official result"><span class="tag">नौकरी / रिजल्ट</span><h2>Bihar Board (BSEB)</h2><p>बिहार विद्यालय परीक्षा समिति की आधिकारिक वेबसाइट।</p><a href="https://biharboardonline.bihar.gov.in/" target="_blank" rel="noopener">पोर्टल खोलें ↗</a></article>
-</div>
-<div class="empty" id="empty">कोई सेवा नहीं मिली। दूसरा शब्द खोजें।</div>
-</main>
-<footer>
-<p><b>अपडेट:</b> लिंक सूची 27 नवम्बर 2026 को तैयार की गई। इस पेज पर सरकारी वेबसाइटों की लाइव खबरें अपने-आप अपडेट नहीं होतीं; नई सेवाएँ जोड़ने या लिंक बदलने के लिए इस HTML फाइल को संपादित करना होगा।</p>
-<p>सावधानी: SarkariResult एक निजी सूचना वेबसाइट है, सरकारी पोर्टल नहीं। PAN/Aadhaar जैसे कामों में केवल आधिकारिक पोर्टल का उपयोग करें।</p>
-</footer>
-<script>
-const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], buttons=[...document.querySelectorAll('.filters button')], empty=document.getElementById('empty');let category='all';
-function update(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const ok=(category==='all'||c.dataset.cat===category)&&(!q||(c.innerText+' '+c.dataset.search).toLowerCase().includes(q));c.style.display=ok?'flex':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
-search.addEventListener('input',update);buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;buttons.forEach(x=>x.classList.toggle('active',x===b));update()}));
-</script>
+
+  <header>
+    <div class="logo">🇮🇳 VIKRANT</div>
+    <h1>Digital Seva Centre</h1>
+    <p>आपकी सभी ऑनलाइन सेवाएं एक ही जगह</p>
+  </header>
+
+  <section class="hero">
+    <h2>डिजिटल सेवा पोर्टल</h2>
+    <p>सरकारी योजना, बैंकिंग, रेलवे और ऑनलाइन सेवाएं आसानी से पाएं।</p>
+  </section>
+
+  <div class="search-box">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="🔍 अपनी सेवा खोजें..."
+      oninput="filterServices()"
+    >
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setCategory('all', this)">सभी सेवाएं</button>
+    <button class="filter-btn" onclick="setCategory('bihar', this)">बिहार सरकारी</button>
+    <button class="filter-btn" onclick="setCategory('bank', this)">बैंकिंग</button>
+    <button class="filter-btn" onclick="setCategory('rail', this)">रेलवे</button>
+    <button class="filter-btn" onclick="setCategory('online', this)">ऑनलाइन टूल्स</button>
+  </div>
+
+  <main class="section">
+
+    <h2>🏛️ बिहार सरकारी सेवाएं</h2>
+    <div class="service-grid">
+
+      <div class="service-card" data-category="bihar">
+        <div class="service-icon">📄</div>
+        <h3>RTPS बिहार</h3>
+        <p>जाति, आय, निवास प्रमाण पत्र</p>
+        <a href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bihar">
+        <div class="service-icon">🏢</div>
+        <h3>बिहार भूमि</h3>
+        <p>जमीन की जानकारी और रिकॉर्ड</p>
+        <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bihar">
+        <div class="service-icon">📝</div>
+        <h3>दाखिल खारिज</h3>
+        <p>जमीन म्यूटेशन आवेदन</p>
+        <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bihar">
+        <div class="service-icon">🍚</div>
+        <h3>राशन कार्ड</h3>
+        <p>राशन कार्ड से जुड़ी सेवाएं</p>
+        <a href="https://epds.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bihar">
+        <div class="service-icon">🎓</div>
+        <h3>पोस्ट मैट्रिक स्कॉलरशिप</h3>
+        <p>छात्रवृत्ति आवेदन और जानकारी</p>
+        <a href="https://pmsonline.bih.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bihar">
+        <div class="service-icon">🗳️</div>
+        <h3>वोटर आईडी</h3>
+        <p>वोटर कार्ड आवेदन और सुधार</p>
+        <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+    </div>
+
+    <h2>🏦 बैंकिंग और आधार सेवाएं</h2>
+    <div class="service-grid">
+
+      <div class="service-card" data-category="bank">
+        <div class="service-icon">🏦</div>
+        <h3>NPCI</h3>
+        <p>आधार बैंक लिंकिंग की जानकारी</p>
+        <a href="https://www.npci.org.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bank">
+        <div class="service-icon">💳</div>
+        <h3>भारतीय स्टेट बैंक</h3>
+        <p>SBI की ऑनलाइन बैंकिंग</p>
+        <a href="https://sbi.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bank">
+        <div class="service-icon">🏧</div>
+        <h3>पंजाब नेशनल बैंक</h3>
+        <p>PNB बैंकिंग सेवाएं</p>
+        <a href="https://www.pnbindia.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bank">
+        <div class="service-icon">🏦</div>
+        <h3>यूनियन बैंक</h3>
+        <p>Union Bank ऑनलाइन सेवाएं</p>
+        <a href="https://www.unionbankofindia.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bank">
+        <div class="service-icon">📮</div>
+        <h3>इंडिया पोस्ट</h3>
+        <p>डाकघर और पोस्टल सेवाएं</p>
+        <a href="https://www.indiapost.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="bank">
+        <div class="service-icon">🪪</div>
+        <h3>UIDAI आधार</h3>
+        <p>आधार डाउनलोड और अपडेट जानकारी</p>
+        <a href="https://uidai.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+    </div>
+
+    <h2>🚆 रेलवे सेवाएं</h2>
+    <div class="service-grid">
+
+      <div class="service-card" data-category="rail">
+        <div class="service-icon">🚄</div>
+        <h3>IRCTC</h3>
+        <p>ट्रेन टिकट बुकिंग</p>
+        <a href="https://www.irctc.co.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="rail">
+        <div class="service-icon">🚉</div>
+        <h3>NTES ट्रेन जानकारी</h3>
+        <p>ट्रेन की स्थिति और समय</p>
+        <a href="https://enquiry.indianrail.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="rail">
+        <div class="service-icon">🚆</div>
+        <h3>भारतीय रेलवे</h3>
+        <p>रेलवे की आधिकारिक वेबसाइट</p>
+        <a href="https://indianrailways.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+    </div>
+
+    <h2>💻 ऑनलाइन टूल्स और अन्य सेवाएं</h2>
+    <div class="service-grid">
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">📑</div>
+        <h3>PDF टूल्स</h3>
+        <p>PDF एडिट, मर्ज और कन्वर्ट</p>
+        <a href="https://www.sejda.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">📄</div>
+        <h3>PDF कन्वर्टर</h3>
+        <p>PDF से जुड़ी ऑनलाइन सुविधाएं</p>
+        <a href="https://www.ilovepdf.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🖼️</div>
+        <h3>फोटो बैकग्राउंड हटाएं</h3>
+        <p>फोटो का बैकग्राउंड हटाएं</p>
+        <a href="https://www.remove.bg/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🎨</div>
+        <h3>Canva डिजाइन</h3>
+        <p>पोस्टर और रिज्यूमे बनाएं</p>
+        <a href="https://www.canva.com/" target="_blank" rel="noopener">टूल खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">📱</div>
+        <h3>DigiLocker</h3>
+        <p>डिजिटल दस्तावेज सेवाएं</p>
+        <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🇮🇳</div>
+        <h3>UMANG</h3>
+        <p>कई सरकारी सेवाएं एक जगह</p>
+        <a href="https://web.umang.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🪪</div>
+        <h3>PAN कार्ड</h3>
+        <p>PAN आवेदन और संबंधित सेवाएं</p>
+        <a href="https://www.pan.utiitsl.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🚗</div>
+        <h3>परिवहन सेवा</h3>
+        <p>ड्राइविंग लाइसेंस और वाहन सेवाएं</p>
+        <a href="https://parivahan.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="online">
+        <div class="service-icon">🎓</div>
+        <h3>राष्ट्रीय स्कॉलरशिप</h3>
+        <p>NSP छात्रवृत्ति पोर्टल</p>
+        <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+    </div>
+
+    <div class="no-result" id="noResult">
+      😕 कोई सेवा नहीं मिली। कृपया दूसरा नाम खोजें।
+    </div>
+
+  </main>
+
+  <section class="contact">
+    <h2>📞 VIKRANT Digital Seva Centre</h2>
+    <p>किसी भी ऑनलाइन सेवा के लिए संपर्क करें।</p>
+    <p><strong>WhatsApp: 6204657440</strong></p>
+    <a
+      href="https://wa.me/916204657440?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
+      target="_blank"
+      rel="noopener"
+    >💬 WhatsApp पर संपर्क करें</a>
+  </section>
+
+  <footer>
+    <strong>VIKRANT Digital Seva Centre</strong>
+    <p>आपकी सेवा, हमारा उद्देश्य 🇮🇳</p>
+    <p>© <span id="year"></span> All Rights Reserved</p>
+  </footer>
+
+  <a
+    class="whatsapp-btn"
+    href="https://wa.me/916204657440?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
+    target="_blank"
+    rel="noopener"
+  >💬 WhatsApp</a>
+
+  <script>
+    let selectedCategory = "all";
+
+    function setCategory(category, button) {
+      selectedCategory = category;
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      filterServices();
+    }
+
+    function filterServices() {
+      const searchText = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+      const cards = document.querySelectorAll(".service-card");
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchesSearch = text.includes(searchText);
+        const matchesCategory =
+          selectedCategory === "all" ||
+          category === selectedCategory;
+
+        if (matchesSearch && matchesCategory) {
+          card.style.display = "flex";
+          visibleCount++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      document.getElementById("noResult").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+      document.querySelectorAll(".section h2").forEach(heading => {
+        const grid = heading.nextElementSibling;
+        if (grid && grid.classList.contains("service-grid")) {
+          const hasVisibleCard = Array.from(
+            grid.querySelectorAll(".service-card")
+          ).some(card => card.style.display !== "none");
+
+          heading.style.display = hasVisibleCard ? "block" : "none";
+        }
+      });
+    }
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
