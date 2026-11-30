@@ -133,22 +133,6 @@
       color: #ffffff;
     }
 
-    .manage-important-btn {
-      background: #f59e0b;
-      color: #0f172a;
-      text-decoration: none;
-      padding: 8px 15px;
-      border-radius: 25px;
-      font-size: 12px;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-      transition: 0.2s;
-    }
-
-    .manage-important-btn:hover {
-      background: #fbbf24;
-    }
-
     header h1 {
       font-size: 23px;
       color: var(--header-title);
@@ -302,35 +286,12 @@
       padding: 15px;
     }
 
-    .section-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 22px 0 16px;
-    }
-
     .section h2 {
       color: var(--section-heading);
       font-size: 21px;
       margin: 22px 0 16px;
       border-left: 4px solid var(--section-accent);
       padding-left: 12px;
-    }
-
-    .section-header-row h2 {
-      margin: 0;
-    }
-
-    .edit-inline-link {
-      background: #0284c7;
-      color: white;
-      text-decoration: none;
-      padding: 6px 13px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
     }
 
     .service-grid {
@@ -432,6 +393,15 @@
 
     footer strong { color: var(--section-heading); font-size: 16px; }
 
+    .hidden-admin-trigger {
+      color: var(--text-muted);
+      text-decoration: none;
+      opacity: 0.35;
+      margin-left: 6px;
+      font-size: 12px;
+    }
+    .hidden-admin-trigger:hover { opacity: 1; }
+
     .whatsapp-btn {
       position: fixed;
       bottom: 18px;
@@ -465,7 +435,6 @@
         <button class="theme-btn" id="btn-light" onclick="setTheme('light')">☀️ सफेद</button>
         <button class="theme-btn" id="btn-system" onclick="setTheme('system')">💻 सिस्टम</button>
       </div>
-      <a href="important.html" class="manage-important-btn">⚙️ महत्वपूर्ण लिंक जोड़ें / बदलें</a>
     </div>
     <img src="logo.png"
          alt="Vikrant Digital Seva Center"
@@ -518,7 +487,7 @@
 
   <div class="filters">
     <button class="filter-btn active" onclick="setCategory('all', this)">सभी सेवाएं</button>
-    <button class="filter-btn" onclick="setCategory('important', this)">⭐ महत्वपूर्ण लिंक</button>
+    <button class="filter-btn" id="importantFilterBtn" onclick="setCategory('important', this)">⭐ महत्वपूर्ण लिंक</button>
     <button class="filter-btn" onclick="setCategory('student', this)">स्टूडेंट सेवा</button>
     <button class="filter-btn" onclick="setCategory('university', this)">विश्वविद्यालय व कॉलेज</button>
     <button class="filter-btn" onclick="setCategory('bihar', this)">बिहार सरकारी</button>
@@ -530,12 +499,9 @@
 
   <main class="section">
 
-    <!-- डायनामिक महत्वपूर्ण लिंक सेक्शन (important.html से नियंत्रित) -->
+    <!-- महत्वपूर्ण लिंक सेक्शन (केवल Visible लिंक ही दिखेंगे) -->
     <div id="importantSectionWrapper">
-      <div class="section-header-row">
-        <h2 id="importantHeading">⭐ अन्य महत्वपूर्ण सेवाएं (Important Links)</h2>
-        <a href="important.html" class="edit-inline-link">+ लिंक जोड़ें / बदलें ↗</a>
-      </div>
+      <h2 id="importantHeading">⭐ अन्य महत्वपूर्ण सेवाएं (Important Links)</h2>
       <div class="service-grid" id="dynamicImportantGrid"></div>
     </div>
 
@@ -993,7 +959,7 @@
   <footer>
     <strong>VIKRANT Digital Seva Centre</strong>
     <p>आपकी सेवा, हमारा उद्देश्य 🇮🇳</p>
-    <p>© <span id="year"></span> All Rights Reserved</p>
+    <p>© <span id="year"></span> All Rights Reserved <a href="important.html" class="hidden-admin-trigger" title="Admin Lock">🔒</a></p>
   </footer>
 
   <a
@@ -1031,30 +997,45 @@
 
     applyTheme(localStorage.getItem("vikrant_theme_mode") || "system");
 
-    // 2. important.html से जुड़े लिंक लोड करें
+    // 2. important.html से जुड़े Visible लिंक लोड करें (Hidden लिंक छुपे रहेंगे)
     const STORAGE_KEY = "vikrant_important_links";
     const defaultImportantLinks = [
       {
         icon: "📢",
         title: "Online Update STM",
         desc: "ताज़ा भर्ती, यूनिवर्सिटी अपडेट, एडमिट कार्ड और रिजल्ट",
-        url: "https://onlineupdatestm.co.in/"
+        url: "https://onlineupdatestm.co.in/",
+        hidden: false
       },
       {
         icon: "📋",
         title: "Sarkari Result (.com.cm)",
         desc: "सरकारी नौकरी ऑनलाइन फॉर्म, एडमिट कार्ड और रिजल्ट",
-        url: "https://sarkariresult.com.cm/"
+        url: "https://sarkariresult.com.cm/",
+        hidden: false
       }
     ];
 
     function loadDynamicImportantLinks() {
       const saved = localStorage.getItem(STORAGE_KEY);
-      const links = saved ? JSON.parse(saved) : defaultImportantLinks;
+      const allLinks = saved ? JSON.parse(saved) : defaultImportantLinks;
+      const visibleLinks = allLinks.filter(item => !item.hidden);
+
       const grid = document.getElementById("dynamicImportantGrid");
+      const wrapper = document.getElementById("importantSectionWrapper");
+      const filterBtn = document.getElementById("importantFilterBtn");
       grid.innerHTML = "";
 
-      links.forEach(item => {
+      if (visibleLinks.length === 0) {
+        wrapper.style.display = "none";
+        filterBtn.style.display = "none";
+        return;
+      }
+
+      wrapper.style.display = "block";
+      filterBtn.style.display = "inline-block";
+
+      visibleLinks.forEach(item => {
         const card = document.createElement("div");
         card.className = "service-card";
         card.dataset.category = "important";
@@ -1070,7 +1051,6 @@
 
     loadDynamicImportantLinks();
 
-    // अगर दूसरे टैब (important.html) में बदलाव हो, तो तुरंत सिंक करें
     window.addEventListener("storage", (e) => {
       if (e.key === STORAGE_KEY) {
         loadDynamicImportantLinks();
@@ -1109,7 +1089,6 @@
 
       document.getElementById("noResult").style.display = visibleCount === 0 ? "block" : "none";
 
-      // सामान्य सेक्शन हेडिंग छुपाएं/दिखाएं
       document.querySelectorAll(".section > h2").forEach(heading => {
         const grid = heading.nextElementSibling;
         if (grid && grid.classList.contains("service-grid")) {
@@ -1119,7 +1098,6 @@
         }
       });
 
-      // महत्वपूर्ण लिंक सेक्शन छुपाएं/दिखाएं
       const impWrapper = document.getElementById("importantSectionWrapper");
       const impCards = Array.from(document.querySelectorAll("#dynamicImportantGrid .service-card"));
       const hasVisibleImp = impCards.some(c => c.style.display !== "none");
