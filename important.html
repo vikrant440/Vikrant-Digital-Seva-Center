@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>महत्वपूर्ण लिंक कंट्रोल पैनल - VIKRANT Digital Seva Centre</title>
+  <style>
+    :root {
+      --bg-body: #080d18;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --header-bg: linear-gradient(135deg, #111c35, #172554);
+      --card-bg: linear-gradient(145deg, #151f33, #101827);
+      --card-border: #26364f;
+      --input-bg: #111827;
+      --input-border: #334155;
+      --accent: #38bdf8;
+      --gold: #facc15;
+    }
+    [data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --header-bg: linear-gradient(135deg, #0f172a, #1e3a8a);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --input-bg: #f8fafc;
+      --input-border: #cbd5e1;
+      --accent: #0284c7;
+      --gold: #b45309;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+    header {
+      background: var(--header-bg);
+      color: white;
+      padding: 22px 15px;
+      text-align: center;
+      border-bottom: 1px solid #263858;
+    }
+    header h1 { font-size: 22px; }
+    header p { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
+    .nav-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .nav-btn {
+      background: #0284c7;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-btn.secondary { background: #334155; }
+    .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+    .panel-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .panel-box h2 {
+      color: var(--gold);
+      font-size: 19px;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+    .btn-save {
+      background: #16a34a;
+      color: white;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-cancel {
+      background: #64748b;
+      color: white;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+    }
+    .btn-export {
+      background: #0369a1;
+      color: white;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-card h3 { font-size: 16px; margin: 6px 0; }
+    .service-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .card-actions a {
+      flex: 2;
+      text-align: center;
+      background: #0284c7;
+      color: white;
+      text-decoration: none;
+      padding: 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .btn-edit {
+      flex: 1;
+      background: #d97706;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .btn-del {
+      flex: 1;
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⚙️ महत्वपूर्ण सेवाएं कंट्रोल पैनल (Important Links Manager)</h1>
+    <p>यहाँ से नए लिंक जोड़ें, बदलें या हटाएं — यह सीधे मुख्य पोर्टल (index.html) में भी अपडेट हो जाएगा</p>
+    <div class="nav-bar">
+      <a href="index.html" class="nav-btn">🏠 मुख्य पोर्टल पर जाएं</a>
+      <button class="nav-btn secondary" onclick="toggleTheme()">🌓 थीम बदलें</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- नया लिंक जोड़ने / बदलने का फॉर्म -->
+    <div class="panel-box">
+      <h2 id="formHeading">➕ नया महत्वपूर्ण लिंक / सेवा जोड़ें</h2>
+      <form id="linkForm" onsubmit="saveLink(event)">
+        <input type="hidden" id="editIndex" value="-1">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>आइकन (Emoji चुनें या लिखें)</label>
+            <input type="text" id="icon" value="⭐" placeholder="उदाहरण: 📌, 🎓, 📄" required>
+          </div>
+          <div class="form-group">
+            <label>सेवा / लिंक का नाम *</label>
+            <input type="text" id="title" placeholder="उदाहरण: PPU एडमिट कार्ड डाउनलोड" required>
+          </div>
+          <div class="form-group">
+            <label>वेबसाइट लिंक (URL) *</label>
+            <input type="url" id="url" placeholder="https://..." required>
+          </div>
+          <div class="form-group">
+            <label>विवरण (छोटी जानकारी)</label>
+            <input type="text" id="desc" placeholder="उदाहरण: परीक्षा फॉर्म, रिजल्ट व नोटिस" required>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn-save" id="submitBtn">💾 लिंक सेव करें</button>
+          <button type="button" class="btn-cancel" id="cancelBtn" onclick="resetForm()">रद्द करें</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- बैकअप / रिस्टोर कंट्रोल -->
+    <div class="panel-box">
+      <h2>🔄 डेटा बैकअप और कंट्रोल</h2>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+        आप अपने जोड़े गए सभी लिंक की फाइल डाउनलोड (Export) कर सकते हैं या दूसरे डिवाइस में अपलोड (Import) कर सकते हैं:
+      </p>
+      <div class="btn-row" style="margin-top: 0;">
+        <button class="btn-export" onclick="exportLinks()">⬇️ बैकअप डाउनलोड करें (.json)</button>
+        <label class="btn-export" style="background:#4f46e5;">
+          ⬆️ बैकअप अपलोड करें
+          <input type="file" accept=".json" onchange="importLinks(event)" style="display:none;">
+        </label>
+        <button class="btn-export" style="background:#b91c1c;" onclick="resetDefault()">♻️ डिफ़ॉल्ट लिंक रीसेट करें</button>
+      </div>
+    </div>
+
+    <!-- सभी जोड़े गए महत्वपूर्ण लिंक की सूची -->
+    <div class="panel-box">
+      <h2>⭐ सभी महत्वपूर्ण सेवाएं (यहाँ से Edit या Delete करें)</h2>
+      <div class="service-grid" id="linksContainer"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = "vikrant_important_links";
+
+    const defaultLinks = [
+      {
+        icon: "📢",
+        title: "Online Update STM",
+        desc: "ताज़ा भर्ती, यूनिवर्सिटी अपडेट, एडमिट कार्ड और रिजल्ट",
+        url: "https://onlineupdatestm.co.in/"
+      },
+      {
+        icon: "📋",
+        title: "Sarkari Result (.com.cm)",
+        desc: "सरकारी नौकरी ऑनलाइन फॉर्म, एडमिट कार्ड और रिजल्ट",
+        url: "https://sarkariresult.com.cm/"
+      },
+      {
+        icon: "🎓",
+        title: "पाटलिपुत्र विश्वविद्यालय (PPU)",
+        desc: "PPU आधिकारिक वेबसाइट, परीक्षा फॉर्म व रिजल्ट",
+        url: "https://www.pup.ac.in/"
+      },
+      {
+        icon: "🏛️",
+        title: "P. L. S. कॉलेज पोर्टल",
+        desc: "PLS कॉलेज मसौढ़ी छात्र पोर्टल व ऑनलाइन सेवाएं",
+        url: "https://plscollegemasaurhi.ac.in/portal"
+      }
+    ];
+
+    function getLinks() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultLinks));
+        return defaultLinks;
+      }
+      return JSON.parse(saved);
+    }
+
+    function renderLinks() {
+      const links = getLinks();
+      const container = document.getElementById("linksContainer");
+      container.innerHTML = "";
+
+      if (links.length === 0) {
+        container.innerHTML = "<p>अभी कोई महत्वपूर्ण लिंक नहीं जुड़ा है। ऊपर फॉर्म से जोड़ें।</p>";
+        return;
+      }
+
+      links.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "service-card";
+        card.innerHTML = `
+          <div>
+            <div style="font-size:28px;">${item.icon || "⭐"}</div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <div class="card-actions">
+            <a href="${item.url}" target="_blank" rel="noopener">खोलें ↗</a>
+            <button class="btn-edit" onclick="editLink(${index})">✏️ बदलें</button>
+            <button class="btn-del" onclick="deleteLink(${index})">🗑️ हटाएं</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveLink(e) {
+      e.preventDefault();
+      const links = getLinks();
+      const editIndex = parseInt(document.getElementById("editIndex").value, 10);
+
+      const newItem = {
+        icon: document.getElementById("icon").value.trim() || "⭐",
+        title: document.getElementById("title").value.trim(),
+        url: document.getElementById("url").value.trim(),
+        desc: document.getElementById("desc").value.trim()
+      };
+
+      if (editIndex >= 0) {
+        links[editIndex] = newItem;
+      } else {
+        links.unshift(newItem);
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+      resetForm();
+      renderLinks();
+    }
+
+    function editLink(index) {
+      const links = getLinks();
+      const item = links[index];
+      document.getElementById("editIndex").value = index;
+      document.getElementById("icon").value = item.icon;
+      document.getElementById("title").value = item.title;
+      document.getElementById("url").value = item.url;
+      document.getElementById("desc").value = item.desc;
+
+      document.getElementById("formHeading").textContent = "✏️ लिंक एडिट (बदलाव) करें";
+      document.getElementById("submitBtn").textContent = "✅ बदलाव सेव करें";
+      document.getElementById("cancelBtn").style.display = "inline-block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteLink(index) {
+      if (!confirm("क्या आप वाकई इस लिंक को हटाना चाहते हैं?")) return;
+      const links = getLinks();
+      links.splice(index, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+      renderLinks();
+    }
+
+    function resetForm() {
+      document.getElementById("linkForm").reset();
+      document.getElementById("icon").value = "⭐";
+      document.getElementById("editIndex").value = "-1";
+      document.getElementById("formHeading").textContent = "➕ नया महत्वपूर्ण लिंक / सेवा जोड़ें";
+      document.getElementById("submitBtn").textContent = "💾 लिंक सेव करें";
+      document.getElementById("cancelBtn").style.display = "none";
+    }
+
+    function exportLinks() {
+      const data = JSON.stringify(getLinks(), null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "important-links-backup.json";
+      a.click();
+    }
+
+    function importLinks(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            renderLinks();
+            alert("सभी लिंक सफलतापूर्वक अपलोड हो गए!");
+          }
+        } catch (err) {
+          alert("गलत फाइल फॉर्मेट!");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefault() {
+      if (!confirm("क्या आप डिफ़ॉल्ट लिंक वापस लाना चाहते हैं?")) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultLinks));
+      renderLinks();
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("vikrant_theme_mode", next);
+    }
+
+    const savedTheme = localStorage.getItem("vikrant_theme_mode");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+
+    renderLinks();
+  </script>
+</body>
+</html>
