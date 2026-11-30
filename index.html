@@ -39,6 +39,8 @@
       --footer-border: #26364f;
       --no-result: #fca5a5;
       --theme-bar-bg: rgba(17, 24, 39, 0.85);
+      --top-banner-bg: linear-gradient(135deg, #1e1b4b, #312e81);
+      --top-banner-border: #6366f1;
     }
 
     [data-theme="light"] {
@@ -73,13 +75,11 @@
       --footer-border: #cbd5e1;
       --no-result: #dc2626;
       --theme-bar-bg: rgba(255, 255, 255, 0.9);
+      --top-banner-bg: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+      --top-banner-border: #4f46e5;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: Arial, "Noto Sans Devanagari", sans-serif;
@@ -97,6 +97,15 @@
       position: relative;
     }
 
+    .top-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
     .theme-switcher {
       display: inline-flex;
       gap: 6px;
@@ -104,7 +113,6 @@
       padding: 5px 8px;
       border-radius: 30px;
       border: 1px solid var(--input-border);
-      margin-bottom: 14px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
 
@@ -125,8 +133,20 @@
       color: #ffffff;
     }
 
-    .theme-btn:hover:not(.active) {
-      background: rgba(2, 132, 199, 0.2);
+    .manage-important-btn {
+      background: #f59e0b;
+      color: #0f172a;
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      transition: 0.2s;
+    }
+
+    .manage-important-btn:hover {
+      background: #fbbf24;
     }
 
     header h1 {
@@ -147,9 +167,79 @@
       padding: 0 15px;
     }
 
+    .top-exam-box {
+      max-width: 1120px;
+      margin: 22px auto 10px;
+      padding: 18px;
+      background: var(--top-banner-bg);
+      border: 1px solid var(--top-banner-border);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px var(--card-shadow);
+    }
+
+    .top-exam-box h2 {
+      color: var(--hero-title);
+      font-size: 20px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .top-exam-box > p {
+      color: var(--text-main);
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .top-exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .top-exam-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s;
+    }
+
+    .top-exam-card:hover {
+      transform: translateY(-3px);
+      border-color: #facc15;
+    }
+
+    .top-exam-card h3 {
+      color: var(--card-title);
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .top-exam-card p {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .top-exam-card a {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: #ffffff;
+      background: #d97706;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
     .hero {
       text-align: center;
-      padding: 25px 15px 15px;
+      padding: 20px 15px 12px;
     }
 
     .hero h2 {
@@ -178,11 +268,6 @@
       background: var(--input-bg);
       color: var(--input-text);
       font-size: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-
-    .search-box input:focus {
-      border-color: #38bdf8;
     }
 
     .filters {
@@ -202,7 +287,6 @@
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
-      transition: 0.2s;
     }
 
     .filter-btn.active,
@@ -218,12 +302,35 @@
       padding: 15px;
     }
 
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 16px;
+    }
+
     .section h2 {
       color: var(--section-heading);
       font-size: 21px;
       margin: 22px 0 16px;
       border-left: 4px solid var(--section-accent);
       padding-left: 12px;
+    }
+
+    .section-header-row h2 {
+      margin: 0;
+    }
+
+    .edit-inline-link {
+      background: #0284c7;
+      color: white;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
     }
 
     .service-grid {
@@ -277,7 +384,6 @@
       border-radius: 8px;
       font-size: 13px;
       font-weight: bold;
-      transition: 0.2s;
     }
 
     .service-card a:hover {
@@ -302,16 +408,8 @@
       border-radius: 16px;
     }
 
-    .contact h2 {
-      color: var(--hero-title);
-      margin-bottom: 8px;
-    }
-
-    .contact p {
-      color: var(--contact-text);
-      margin: 5px 0;
-    }
-
+    .contact h2 { color: var(--hero-title); margin-bottom: 8px; }
+    .contact p { color: var(--contact-text); margin: 5px 0; }
     .contact a {
       display: inline-block;
       margin-top: 15px;
@@ -332,10 +430,7 @@
       font-size: 13px;
     }
 
-    footer strong {
-      color: var(--section-heading);
-      font-size: 16px;
-    }
+    footer strong { color: var(--section-heading); font-size: 16px; }
 
     .whatsapp-btn {
       position: fixed;
@@ -351,45 +446,12 @@
       box-shadow: 0 4px 15px rgba(0,0,0,0.4);
     }
 
-    .whatsapp-btn:hover {
-      background: #16a34a;
-    }
-
     @media (max-width: 480px) {
-      header h1 {
-        font-size: 20px;
-      }
-
-      .hero h2 {
-        font-size: 20px;
-      }
-
-      .service-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .service-card {
-        padding: 13px;
-      }
-
-      .service-card h3 {
-        font-size: 14px;
-      }
-
-      .service-card p {
-        font-size: 12px;
-      }
-
-      .service-card a {
-        font-size: 12px;
-      }
-    }
-
-    @media (max-width: 340px) {
-      .service-grid {
-        grid-template-columns: 1fr;
-      }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .service-card { padding: 13px; }
+      .service-card h3 { font-size: 14px; }
+      .service-card p { font-size: 12px; }
+      .service-card a { font-size: 12px; }
     }
   </style>
 </head>
@@ -397,12 +459,13 @@
 <body>
 
   <header>
-    <div>
+    <div class="top-controls">
       <div class="theme-switcher" role="group" aria-label="थीम बदलें">
         <button class="theme-btn" id="btn-dark" onclick="setTheme('dark')">🌙 डार्क</button>
-        <button class="theme-btn" id="btn-light" onclick="setTheme('light')">☀️ सफेद (White)</button>
+        <button class="theme-btn" id="btn-light" onclick="setTheme('light')">☀️ सफेद</button>
         <button class="theme-btn" id="btn-system" onclick="setTheme('system')">💻 सिस्टम</button>
       </div>
+      <a href="important.html" class="manage-important-btn">⚙️ महत्वपूर्ण लिंक जोड़ें / बदलें</a>
     </div>
     <img src="logo.png"
          alt="Vikrant Digital Seva Center"
@@ -416,6 +479,28 @@
          alt="Vikrant Digital Seva Center"
          style="width:100%;max-height:350px;object-fit:cover;border-radius:12px;">
   </div>
+
+  <section class="top-exam-box" aria-label="Student Exam Form Fill">
+    <h2>📝 Student Exam Form Fill (छात्र परीक्षा फॉर्म व भर्ती पोर्टल)</h2>
+    <p>सभी सरकारी परीक्षा फॉर्म, एडमिट कार्ड, रिजल्ट और ताज़ा अपडेट के लिए सीधे नीचे दिए गए पोर्टल खोलें:</p>
+    <div class="top-exam-grid">
+      <div class="top-exam-card">
+        <div>
+          <h3>📢 Online Update STM</h3>
+          <p>छात्र परीक्षा फॉर्म, यूनिवर्सिटी अपडेट, एडमिट कार्ड, रिजल्ट और सरकारी योजनाएं</p>
+        </div>
+        <a href="https://onlineupdatestm.co.in/" target="_blank" rel="noopener">Online Update STM खोलें ↗</a>
+      </div>
+
+      <div class="top-exam-card">
+        <div>
+          <h3>📋 Sarkari Result (.com.cm)</h3>
+          <p>सरकारी नौकरी ऑनलाइन फॉर्म, परीक्षा परिणाम, एडमिट कार्ड और उत्तर कुंजी (Answer Key)</p>
+        </div>
+        <a href="https://sarkariresult.com.cm/" target="_blank" rel="noopener">Sarkari Result खोलें ↗</a>
+      </div>
+    </div>
+  </section>
 
   <section class="hero">
     <h2>डिजिटल सेवा पोर्टल</h2>
@@ -433,6 +518,7 @@
 
   <div class="filters">
     <button class="filter-btn active" onclick="setCategory('all', this)">सभी सेवाएं</button>
+    <button class="filter-btn" onclick="setCategory('important', this)">⭐ महत्वपूर्ण लिंक</button>
     <button class="filter-btn" onclick="setCategory('student', this)">स्टूडेंट सेवा</button>
     <button class="filter-btn" onclick="setCategory('university', this)">विश्वविद्यालय व कॉलेज</button>
     <button class="filter-btn" onclick="setCategory('bihar', this)">बिहार सरकारी</button>
@@ -444,9 +530,17 @@
 
   <main class="section">
 
+    <!-- डायनामिक महत्वपूर्ण लिंक सेक्शन (important.html से नियंत्रित) -->
+    <div id="importantSectionWrapper">
+      <div class="section-header-row">
+        <h2 id="importantHeading">⭐ अन्य महत्वपूर्ण सेवाएं (Important Links)</h2>
+        <a href="important.html" class="edit-inline-link">+ लिंक जोड़ें / बदलें ↗</a>
+      </div>
+      <div class="service-grid" id="dynamicImportantGrid"></div>
+    </div>
+
     <h2>🎓 स्टूडेंट सेवा</h2>
     <div class="service-grid">
-
       <div class="service-card" data-category="student">
         <div class="service-icon">📢</div>
         <h3>Online Update STM</h3>
@@ -456,7 +550,14 @@
 
       <div class="service-card" data-category="student">
         <div class="service-icon">📋</div>
-        <h3>Sarkari Result</h3>
+        <h3>Sarkari Result (.com.cm)</h3>
+        <p>सरकारी नौकरी, परीक्षा फॉर्म, एडमिट कार्ड और रिजल्ट</p>
+        <a href="https://sarkariresult.com.cm/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+      </div>
+
+      <div class="service-card" data-category="student">
+        <div class="service-icon">📋</div>
+        <h3>Sarkari Result (.com)</h3>
         <p>सरकारी नौकरी, परीक्षा परिणाम, एडमिट कार्ड और फॉर्म</p>
         <a href="https://www.sarkariresult.com/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
@@ -586,12 +687,10 @@
         <p>बिहार छात्रवृत्ति आवेदन और स्टेटस चेक</p>
         <a href="https://pmsonline.bih.nic.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
-
     </div>
 
     <h2>🏫 विश्वविद्यालय व कॉलेज सेवाएं (University &amp; College)</h2>
     <div class="service-grid">
-
       <div class="service-card" data-category="university">
         <div class="service-icon">🎓</div>
         <h3>पाटलिपुत्र विश्वविद्यालय (PPU)</h3>
@@ -612,12 +711,10 @@
         <p>Punpun Laxman Singh College, Masaurhi (Patna) छात्र पोर्टल व ऑनलाइन सेवाएं</p>
         <a href="https://plscollegemasaurhi.ac.in/portal" target="_blank" rel="noopener">कॉलेज पोर्टल खोलें ↗</a>
       </div>
-
     </div>
 
     <h2>🏛️ बिहार सरकारी सेवाएं</h2>
     <div class="service-grid">
-
       <div class="service-card" data-category="bihar">
         <div class="service-icon">📄</div>
         <h3>RTPS बिहार</h3>
@@ -666,12 +763,10 @@
         <p>वोटर कार्ड आवेदन, डाउनलोड और सुधार</p>
         <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
-
     </div>
 
     <h2>🇮🇳 प्रमुख सरकारी योजनाएं</h2>
     <div class="service-grid">
-
       <div class="service-card" data-category="scheme">
         <div class="service-icon">🌾</div>
         <h3>PM किसान सम्मान निधि</h3>
@@ -720,12 +815,10 @@
         <p>नया पासपोर्ट आवेदन और अपॉइंटमेंट</p>
         <a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
-
     </div>
 
     <h2>🏦 बैंकिंग और आधार सेवाएं</h2>
     <div class="service-grid">
-
       <div class="service-card" data-category="bank">
         <div class="service-icon">🪪</div>
         <h3>UIDAI आधार</h3>
@@ -767,12 +860,10 @@
         <p>डाकघर, स्पीड पोस्ट ट्रैकिंग और पोस्टल सेवाएं</p>
         <a href="https://www.indiapost.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
-
     </div>
 
     <h2>🚆 रेलवे सेवाएं</h2>
     <div class="service-grid">
-
       <div class="service-card" data-category="rail">
         <div class="service-icon">🚄</div>
         <h3>IRCTC</h3>
@@ -793,12 +884,10 @@
         <p>रेलवे की आधिकारिक वेबसाइट</p>
         <a href="https://indianrailways.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
-
     </div>
 
     <h2>💻 ऑनलाइन टूल्स और अन्य सेवाएं</h2>
     <div class="service-grid">
-
       <div class="service-card" data-category="online">
         <div class="service-icon">🪪</div>
         <h3>PAN कार्ड (NSDL)</h3>
@@ -882,7 +971,6 @@
         <p>हिंदी से अंग्रेजी और अंग्रेजी से हिंदी अनुवाद</p>
         <a href="https://translate.google.co.in/" target="_blank" rel="noopener">टूल खोलें ↗</a>
       </div>
-
     </div>
 
     <div class="no-result" id="noResult">
@@ -916,7 +1004,7 @@
   >💬 WhatsApp</a>
 
   <script>
-    // थीम प्रबंधन (Dark, White/Light, System)
+    // 1. थीम प्रबंधन
     const systemMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
     function applyTheme(mode) {
@@ -938,46 +1026,78 @@
 
     systemMediaQuery.addEventListener("change", () => {
       const savedMode = localStorage.getItem("vikrant_theme_mode") || "system";
-      if (savedMode === "system") {
-        applyTheme("system");
+      if (savedMode === "system") applyTheme("system");
+    });
+
+    applyTheme(localStorage.getItem("vikrant_theme_mode") || "system");
+
+    // 2. important.html से जुड़े लिंक लोड करें
+    const STORAGE_KEY = "vikrant_important_links";
+    const defaultImportantLinks = [
+      {
+        icon: "📢",
+        title: "Online Update STM",
+        desc: "ताज़ा भर्ती, यूनिवर्सिटी अपडेट, एडमिट कार्ड और रिजल्ट",
+        url: "https://onlineupdatestm.co.in/"
+      },
+      {
+        icon: "📋",
+        title: "Sarkari Result (.com.cm)",
+        desc: "सरकारी नौकरी ऑनलाइन फॉर्म, एडमिट कार्ड और रिजल्ट",
+        url: "https://sarkariresult.com.cm/"
+      }
+    ];
+
+    function loadDynamicImportantLinks() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const links = saved ? JSON.parse(saved) : defaultImportantLinks;
+      const grid = document.getElementById("dynamicImportantGrid");
+      grid.innerHTML = "";
+
+      links.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "service-card";
+        card.dataset.category = "important";
+        card.innerHTML = `
+          <div class="service-icon">${item.icon || "⭐"}</div>
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <a href="${item.url}" target="_blank" rel="noopener">सेवा खोलें ↗</a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    loadDynamicImportantLinks();
+
+    // अगर दूसरे टैब (important.html) में बदलाव हो, तो तुरंत सिंक करें
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) {
+        loadDynamicImportantLinks();
+        filterServices();
       }
     });
 
-    // पेज लोड होने पर सेव की गई थीम या सिस्टम थीम लागू करें
-    const initialTheme = localStorage.getItem("vikrant_theme_mode") || "system";
-    applyTheme(initialTheme);
-
-    // कैटेगरी और सर्च फ़िल्टर
+    // 3. कैटेगरी और सर्च फ़िल्टर
     let selectedCategory = "all";
 
     function setCategory(category, button) {
       selectedCategory = category;
-
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("active");
-      });
-
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
       button.classList.add("active");
       filterServices();
     }
 
     function filterServices() {
-      const searchText = document
-        .getElementById("searchInput")
-        .value.toLowerCase()
-        .trim();
-
+      const searchText = document.getElementById("searchInput").value.toLowerCase().trim();
       const cards = document.querySelectorAll(".service-card");
       let visibleCount = 0;
 
       cards.forEach(card => {
         const text = card.innerText.toLowerCase();
         const category = card.dataset.category;
-
         const matchesSearch = text.includes(searchText);
-        const matchesCategory =
-          selectedCategory === "all" ||
-          category === selectedCategory;
+        const matchesCategory = selectedCategory === "all" || category === selectedCategory;
 
         if (matchesSearch && matchesCategory) {
           card.style.display = "flex";
@@ -987,19 +1107,23 @@
         }
       });
 
-      document.getElementById("noResult").style.display =
-        visibleCount === 0 ? "block" : "none";
+      document.getElementById("noResult").style.display = visibleCount === 0 ? "block" : "none";
 
-      document.querySelectorAll(".section h2").forEach(heading => {
+      // सामान्य सेक्शन हेडिंग छुपाएं/दिखाएं
+      document.querySelectorAll(".section > h2").forEach(heading => {
         const grid = heading.nextElementSibling;
         if (grid && grid.classList.contains("service-grid")) {
-          const hasVisibleCard = Array.from(
-            grid.querySelectorAll(".service-card")
-          ).some(card => card.style.display !== "none");
-
+          const hasVisibleCard = Array.from(grid.querySelectorAll(".service-card"))
+            .some(card => card.style.display !== "none");
           heading.style.display = hasVisibleCard ? "block" : "none";
         }
       });
+
+      // महत्वपूर्ण लिंक सेक्शन छुपाएं/दिखाएं
+      const impWrapper = document.getElementById("importantSectionWrapper");
+      const impCards = Array.from(document.querySelectorAll("#dynamicImportantGrid .service-card"));
+      const hasVisibleImp = impCards.some(c => c.style.display !== "none");
+      impWrapper.style.display = hasVisibleImp ? "block" : "none";
     }
 
     document.getElementById("year").textContent = new Date().getFullYear();
