@@ -1,12 +1,80 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIKRANT Digital Seva Centre</title>
-  <meta name="description" content="VIKRANT Digital Seva Centre - सरकारी सेवाएं, बैंकिंग, रेलवे और ऑनलाइन सुविधाएं एक ही जगह।">
+  <meta name="description" content="VIKRANT Digital Seva Centre - सरकारी सेवाएं, विश्वविद्यालय, बैंकिंग, रेलवे और ऑनलाइन सुविधाएं एक ही जगह।">
 
   <style>
+    :root {
+      --bg-body: #080d18;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-sub: #cbd5e1;
+      --header-bg: linear-gradient(135deg, #111c35, #172554);
+      --header-border: #263858;
+      --header-title: #ffffff;
+      --hero-title: #facc15;
+      --input-bg: #111827;
+      --input-border: #334155;
+      --input-text: #ffffff;
+      --btn-bg: #172554;
+      --btn-border: #334155;
+      --btn-text: #ffffff;
+      --btn-active-bg: #0284c7;
+      --btn-active-border: #38bdf8;
+      --section-heading: #38bdf8;
+      --section-accent: #facc15;
+      --card-bg: linear-gradient(145deg, #151f33, #101827);
+      --card-border: #26364f;
+      --card-title: #f8fafc;
+      --card-shadow: rgba(0, 0, 0, 0.4);
+      --link-bg: #0369a1;
+      --link-hover: #0284c7;
+      --contact-bg: linear-gradient(135deg, #172554, #0f3b50);
+      --contact-border: #334155;
+      --contact-text: #e2e8f0;
+      --footer-bg: #050914;
+      --footer-border: #26364f;
+      --no-result: #fca5a5;
+      --theme-bar-bg: rgba(17, 24, 39, 0.85);
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-sub: #e2e8f0;
+      --header-bg: linear-gradient(135deg, #0f172a, #1e3a8a);
+      --header-border: #cbd5e1;
+      --header-title: #ffffff;
+      --hero-title: #b45309;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --input-text: #0f172a;
+      --btn-bg: #ffffff;
+      --btn-border: #cbd5e1;
+      --btn-text: #1e293b;
+      --btn-active-bg: #0284c7;
+      --btn-active-border: #0284c7;
+      --section-heading: #0369a1;
+      --section-accent: #d97706;
+      --card-bg: linear-gradient(145deg, #ffffff, #f8fafc);
+      --card-border: #cbd5e1;
+      --card-title: #0f172a;
+      --card-shadow: rgba(15, 23, 42, 0.12);
+      --link-bg: #0284c7;
+      --link-hover: #0369a1;
+      --contact-bg: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      --contact-border: #7dd3fc;
+      --contact-text: #0f172a;
+      --footer-bg: #e2e8f0;
+      --footer-border: #cbd5e1;
+      --no-result: #dc2626;
+      --theme-bar-bg: rgba(255, 255, 255, 0.9);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -15,56 +83,89 @@
 
     body {
       font-family: Arial, "Noto Sans Devanagari", sans-serif;
-      background: #080d18;
-      color: #f1f5f9;
+      background: var(--bg-body);
+      color: var(--text-main);
       line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     header {
-      background: linear-gradient(135deg, #111c35, #172554);
-      padding: 28px 15px;
+      background: var(--header-bg);
+      padding: 24px 15px 28px;
       text-align: center;
-      border-bottom: 1px solid #263858;
+      border-bottom: 1px solid var(--header-border);
+      position: relative;
     }
 
-    .logo {
-      font-size: 30px;
-      font-weight: 900;
-      color: #38bdf8;
-      letter-spacing: 1px;
+    .theme-switcher {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--theme-bar-bg);
+      padding: 5px 8px;
+      border-radius: 30px;
+      border: 1px solid var(--input-border);
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .theme-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .theme-btn:hover:not(.active) {
+      background: rgba(2, 132, 199, 0.2);
     }
 
     header h1 {
       font-size: 23px;
-      color: white;
+      color: var(--header-title);
       margin-top: 5px;
     }
 
     header p {
-      color: #cbd5e1;
+      color: var(--text-sub);
       font-size: 14px;
       margin-top: 5px;
     }
 
+    .site-banner {
+      max-width: 1150px;
+      margin: 15px auto 0;
+      padding: 0 15px;
+    }
+
     .hero {
       text-align: center;
-      padding: 28px 15px 20px;
+      padding: 25px 15px 15px;
     }
 
     .hero h2 {
-      color: #facc15;
+      color: var(--hero-title);
       font-size: 23px;
       margin-bottom: 8px;
     }
 
     .hero p {
-      color: #cbd5e1;
+      color: var(--text-muted);
       font-size: 14px;
     }
 
     .search-box {
       max-width: 650px;
-      margin: 20px auto;
+      margin: 18px auto;
       padding: 0 15px;
     }
 
@@ -72,11 +173,12 @@
       width: 100%;
       padding: 15px;
       border-radius: 12px;
-      border: 1px solid #334155;
+      border: 1px solid var(--input-border);
       outline: none;
-      background: #111827;
-      color: white;
+      background: var(--input-bg);
+      color: var(--input-text);
       font-size: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
     .search-box input:focus {
@@ -92,19 +194,22 @@
     }
 
     .filter-btn {
-      background: #172554;
-      border: 1px solid #334155;
-      color: white;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      color: var(--btn-text);
       padding: 9px 15px;
       border-radius: 25px;
       cursor: pointer;
       font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
     }
 
     .filter-btn.active,
     .filter-btn:hover {
-      background: #0284c7;
-      border-color: #38bdf8;
+      background: var(--btn-active-bg);
+      border-color: var(--btn-active-border);
+      color: #ffffff;
     }
 
     .section {
@@ -114,10 +219,10 @@
     }
 
     .section h2 {
-      color: #38bdf8;
+      color: var(--section-heading);
       font-size: 21px;
-      margin: 18px 0;
-      border-left: 4px solid #facc15;
+      margin: 22px 0 16px;
+      border-left: 4px solid var(--section-accent);
       padding-left: 12px;
     }
 
@@ -128,8 +233,8 @@
     }
 
     .service-card {
-      background: linear-gradient(145deg, #151f33, #101827);
-      border: 1px solid #26364f;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 15px;
       padding: 18px;
       transition: 0.25s;
@@ -141,7 +246,7 @@
     .service-card:hover {
       transform: translateY(-4px);
       border-color: #38bdf8;
-      box-shadow: 0 8px 25px #0006;
+      box-shadow: 0 8px 25px var(--card-shadow);
     }
 
     .service-icon {
@@ -150,13 +255,13 @@
     }
 
     .service-card h3 {
-      color: #f8fafc;
+      color: var(--card-title);
       font-size: 16px;
       margin-bottom: 5px;
     }
 
     .service-card p {
-      color: #94a3b8;
+      color: var(--text-muted);
       font-size: 13px;
       margin-bottom: 14px;
       flex-grow: 1;
@@ -166,41 +271,44 @@
       display: block;
       text-align: center;
       text-decoration: none;
-      color: white;
-      background: #0369a1;
+      color: #ffffff;
+      background: var(--link-bg);
       padding: 9px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: bold;
+      transition: 0.2s;
     }
 
     .service-card a:hover {
-      background: #0284c7;
+      background: var(--link-hover);
     }
 
     .no-result {
       display: none;
       text-align: center;
-      color: #fca5a5;
+      color: var(--no-result);
       padding: 30px 10px;
+      font-weight: bold;
     }
 
     .contact {
-      margin: 30px 15px;
+      max-width: 1120px;
+      margin: 30px auto;
       padding: 25px 15px;
       text-align: center;
-      background: linear-gradient(135deg, #172554, #0f3b50);
-      border: 1px solid #334155;
+      background: var(--contact-bg);
+      border: 1px solid var(--contact-border);
       border-radius: 16px;
     }
 
     .contact h2 {
-      color: #facc15;
+      color: var(--hero-title);
       margin-bottom: 8px;
     }
 
     .contact p {
-      color: #e2e8f0;
+      color: var(--contact-text);
       margin: 5px 0;
     }
 
@@ -217,15 +325,15 @@
 
     footer {
       text-align: center;
-      background: #050914;
-      border-top: 1px solid #26364f;
+      background: var(--footer-bg);
+      border-top: 1px solid var(--footer-border);
       padding: 22px 12px 75px;
-      color: #94a3b8;
+      color: var(--text-muted);
       font-size: 13px;
     }
 
     footer strong {
-      color: #38bdf8;
+      color: var(--section-heading);
       font-size: 16px;
     }
 
@@ -240,7 +348,7 @@
       border-radius: 40px;
       text-decoration: none;
       font-weight: bold;
-      box-shadow: 0 4px 15px #0009;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
     }
 
     .whatsapp-btn:hover {
@@ -248,10 +356,6 @@
     }
 
     @media (max-width: 480px) {
-      .logo {
-        font-size: 25px;
-      }
-
       header h1 {
         font-size: 20px;
       }
@@ -293,29 +397,36 @@
 <body>
 
   <header>
+    <div>
+      <div class="theme-switcher" role="group" aria-label="थीम बदलें">
+        <button class="theme-btn" id="btn-dark" onclick="setTheme('dark')">🌙 डार्क</button>
+        <button class="theme-btn" id="btn-light" onclick="setTheme('light')">☀️ सफेद (White)</button>
+        <button class="theme-btn" id="btn-system" onclick="setTheme('system')">💻 सिस्टम</button>
+      </div>
+    </div>
     <img src="logo.png"
-alt="Vikrant Digital Seva Center"
-style="width:90px;height:90px;
-object-fit:contain;border-radius:50%;">
-    <h1>Digital Seva Centre</h1>
+         alt="Vikrant Digital Seva Center"
+         style="width:90px;height:90px;object-fit:contain;border-radius:50%;">
+    <h1>VIKRANT Digital Seva Centre</h1>
     <p>आपकी सभी ऑनलाइन सेवाएं एक ही जगह</p>
   </header>
-<div class="site-banner">
-  <img src="banner.png"
-       alt="Vikrant Digital Seva Center"
-       style="width:100%;max-height:350px;
-       object-fit:cover;border-radius:12px;">
-</div>
+
+  <div class="site-banner">
+    <img src="banner.png"
+         alt="Vikrant Digital Seva Center"
+         style="width:100%;max-height:350px;object-fit:cover;border-radius:12px;">
+  </div>
+
   <section class="hero">
     <h2>डिजिटल सेवा पोर्टल</h2>
-    <p>सरकारी योजना, बैंकिंग, रेलवे और ऑनलाइन सेवाएं आसानी से पाएं।</p>
+    <p>सरकारी योजना, विश्वविद्यालय, बैंकिंग, रेलवे और ऑनलाइन सेवाएं आसानी से पाएं।</p>
   </section>
 
   <div class="search-box">
     <input
       type="text"
       id="searchInput"
-      placeholder="🔍 अपनी सेवा खोजें..."
+      placeholder="🔍 अपनी सेवा या कॉलेज खोजें..."
       oninput="filterServices()"
     >
   </div>
@@ -478,7 +589,6 @@ object-fit:contain;border-radius:50%;">
 
     </div>
 
-
     <h2>🏫 विश्वविद्यालय व कॉलेज सेवाएं (University &amp; College)</h2>
     <div class="service-grid">
 
@@ -499,8 +609,8 @@ object-fit:contain;border-radius:50%;">
       <div class="service-card" data-category="university">
         <div class="service-icon">🏛️</div>
         <h3>पी. एल. एस. कॉलेज, मसौढ़ी (P. L. S. College)</h3>
-        <p>Punpun Laxman Singh College, Masaurhi (Patna) आधिकारिक वेबसाइट व छात्र सेवाएं</p>
-        <a href="https://www.plscollegemasaurhi.ac.in/" target="_blank" rel="noopener">कॉलेज वेबसाइट ↗</a>
+        <p>Punpun Laxman Singh College, Masaurhi (Patna) छात्र पोर्टल व ऑनलाइन सेवाएं</p>
+        <a href="https://plscollegemasaurhi.ac.in/portal" target="_blank" rel="noopener">कॉलेज पोर्टल खोलें ↗</a>
       </div>
 
     </div>
@@ -786,7 +896,7 @@ object-fit:contain;border-radius:50%;">
     <p>किसी भी ऑनलाइन सेवा के लिए संपर्क करें।</p>
     <p><strong>WhatsApp: Na </strong></p>
     <a
-      href="https://wa.me/Na ?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
+      href="https://wa.me/Na?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
       target="_blank"
       rel="noopener"
     >💬 WhatsApp पर संपर्क करें</a>
@@ -800,12 +910,44 @@ object-fit:contain;border-radius:50%;">
 
   <a
     class="whatsapp-btn"
-    href="https://wa.me/ Na ?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
+    href="https://wa.me/Na?text=Namaste%2C%20mujhe%20Digital%20Seva%20ki%20jankari%20chahiye."
     target="_blank"
     rel="noopener"
   >💬 WhatsApp</a>
 
   <script>
+    // थीम प्रबंधन (Dark, White/Light, System)
+    const systemMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function applyTheme(mode) {
+      let effectiveTheme = mode;
+      if (mode === "system") {
+        effectiveTheme = systemMediaQuery.matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", effectiveTheme);
+
+      document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.remove("active"));
+      const activeBtn = document.getElementById("btn-" + mode);
+      if (activeBtn) activeBtn.classList.add("active");
+    }
+
+    function setTheme(mode) {
+      localStorage.setItem("vikrant_theme_mode", mode);
+      applyTheme(mode);
+    }
+
+    systemMediaQuery.addEventListener("change", () => {
+      const savedMode = localStorage.getItem("vikrant_theme_mode") || "system";
+      if (savedMode === "system") {
+        applyTheme("system");
+      }
+    });
+
+    // पेज लोड होने पर सेव की गई थीम या सिस्टम थीम लागू करें
+    const initialTheme = localStorage.getItem("vikrant_theme_mode") || "system";
+    applyTheme(initialTheme);
+
+    // कैटेगरी और सर्च फ़िल्टर
     let selectedCategory = "all";
 
     function setCategory(category, button) {
@@ -860,8 +1002,7 @@ object-fit:contain;border-radius:50%;">
       });
     }
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 
 </body>
