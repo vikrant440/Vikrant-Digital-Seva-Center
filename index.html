@@ -676,15 +676,8 @@
 
       <div class="service-card" data-category="bihar">
         <div class="service-icon">🏢</div>
-        <h3>बिहार भूमि</h3>
-        <p>जमीन की जानकारी, जमाबंदी और रसीद</p>
-        <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
-      </div>
-
-      <div class="service-card" data-category="bihar">
-        <div class="service-icon">📝</div>
-        <h3>दाखिल खारिज</h3>
-        <p>जमीन म्यूटेशन आवेदन और स्थिति</p>
+        <h3>बिहार भूमि व दाखिल खारिज</h3>
+        <p>जमीन की जानकारी, जमाबंदी, रसीद और म्यूटेशन आवेदन</p>
         <a href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener">सेवा खोलें ↗</a>
       </div>
 
@@ -1099,10 +1092,12 @@
       impWrapper.style.display = hasVisibleImp ? "block" : "none";
     }
 
-
-    // 4. डुप्लीकेट कार्ड हटाएं (यदि कोई समान नाम या लिंक दो बार हो)
+    // 4. डुप्लीकेट कार्ड हटाएं (यदि कोई समान लिंक दो बार हो)
     (function removeDuplicateCards() {
       const seenLinks = new Set();
+      document.querySelectorAll(".top-exam-box a").forEach(a => {
+        seenLinks.add(a.href.replace(/\/$/, "").toLowerCase());
+      });
       document.querySelectorAll(".section .service-card").forEach(card => {
         const linkEl = card.querySelector("a");
         const href = linkEl ? linkEl.href.replace(/\/$/, "").toLowerCase() : "";
